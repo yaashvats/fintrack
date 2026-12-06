@@ -25,14 +25,14 @@ export default function Budgets() {
   return (
     <>
       <div className="row between">
-        <h2>Monthly budgets</h2>
+        <h2>🎯 Monthly budgets</h2>
         <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
       </div>
       <form className="card row wrap" onSubmit={save} noValidate>
         <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
           {EXPENSE_CATS.map((c) => <option key={c}>{c}</option>)}
         </select>
-        <input type="number" min="1" placeholder="Limit" value={form.limit} onChange={(e) => setForm({ ...form, limit: e.target.value })} />
+        <input type="number" min="1" placeholder="Limit ($)" value={form.limit} onChange={(e) => setForm({ ...form, limit: e.target.value })} />
         <button className="btn">Set budget</button>
         <span className="muted small">Setting an existing category updates its limit.</span>
       </form>

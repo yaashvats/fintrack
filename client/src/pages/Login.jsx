@@ -23,13 +23,14 @@ export default function Login() {
   return (
     <div className="auth-wrap">
       <form className="card auth" onSubmit={submit} noValidate>
+        <div className="logo">💰</div>
         <h1>FinTrack</h1>
-        <p className="muted">{mode === 'login' ? 'Sign in to manage your money' : 'Create your account'}</p>
+        <p className="muted">{mode === 'login' ? 'Make every dollar count 💸' : 'Start building your wealth 📈'}</p>
         {mode === 'register' && <input placeholder="Full name" value={form.name} onChange={set('name')} />}
         <input type="email" placeholder="Email" value={form.email} onChange={set('email')} />
         <input type="password" placeholder="Password (min 6 chars)" value={form.password} onChange={set('password')} />
         {error && <div className="error">{error}</div>}
-        <button className="btn" disabled={busy}>{busy ? 'Please wait...' : mode === 'login' ? 'Login' : 'Sign up'}</button>
+        <button className="btn" disabled={busy}>{busy ? 'Please wait...' : mode === 'login' ? '🔓 Login' : '🚀 Sign up'}</button>
         <p className="muted small">
           {mode === 'login' ? 'New here? ' : 'Already registered? '}
           <a href="#" onClick={(e) => { e.preventDefault(); setError(''); setMode(mode === 'login' ? 'register' : 'login'); }}>

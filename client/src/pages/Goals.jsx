@@ -31,10 +31,10 @@ export default function Goals() {
 
   return (
     <>
-      <h2>Savings goals</h2>
+      <h2>🏆 Savings goals</h2>
       <form className="card row wrap" onSubmit={create} noValidate>
-        <input placeholder="Goal (e.g. Laptop)" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-        <input type="number" min="1" placeholder="Target amount" value={form.targetAmount} onChange={(e) => setForm({ ...form, targetAmount: e.target.value })} />
+        <input placeholder="Goal (e.g. New Laptop 💻)" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+        <input type="number" min="1" placeholder="Target ($)" value={form.targetAmount} onChange={(e) => setForm({ ...form, targetAmount: e.target.value })} />
         <input type="date" value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} title="Deadline (optional)" />
         <button className="btn">Add goal</button>
       </form>
@@ -46,7 +46,7 @@ export default function Goals() {
         return (
           <div className="card" key={g._id}>
             <div className="row between">
-              <b>{g.title}{pct >= 100 && ' - achieved!'}</b>
+              <b>{g.title}{pct >= 100 && ' 🎉 achieved!'}</b>
               <button className="link danger" onClick={() => remove(g._id)}>Delete</button>
             </div>
             <div className="bar"><div className="fill" style={{ width: `${pct}%` }} /></div>

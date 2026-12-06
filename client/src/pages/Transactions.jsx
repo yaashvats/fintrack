@@ -58,18 +58,18 @@ export default function Transactions() {
 
   return (
     <>
-      <h2>Transactions</h2>
+      <h2>💳 Transactions</h2>
       <form className="card form-grid" onSubmit={submit} noValidate>
         <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value, category: e.target.value === 'income' ? 'Salary' : 'Food' })}>
           <option value="expense">Expense</option>
           <option value="income">Income</option>
         </select>
-        <input type="number" step="0.01" min="0" placeholder="Amount" value={form.amount} onChange={set('amount')} />
+        <input type="number" step="0.01" min="0" placeholder="Amount ($)" value={form.amount} onChange={set('amount')} />
         <select value={form.category} onChange={set('category')}>{cats.map((c) => <option key={c}>{c}</option>)}</select>
         <input type="date" value={form.date} onChange={set('date')} />
         <input placeholder="Note (optional)" maxLength={200} value={form.note} onChange={set('note')} />
         <div className="row">
-          <button className="btn">{editId ? 'Update' : 'Add'}</button>
+          <button className="btn">{editId ? '✔ Update' : '➕ Add'}</button>
           {editId && <button type="button" className="btn ghost" onClick={() => { setEditId(null); setForm(blank); }}>Cancel</button>}
         </div>
       </form>
@@ -86,7 +86,7 @@ export default function Transactions() {
           <input placeholder="Search notes" value={filters.q} onChange={setF('q')} />
           <input type="date" value={filters.from} onChange={setF('from')} title="From" />
           <input type="date" value={filters.to} onChange={setF('to')} title="To" />
-          <button className="btn ghost" onClick={exportCsv}>Export CSV</button>
+          <button className="btn ghost" onClick={exportCsv}>⬇ Export CSV</button>
         </div>
 
         <div className="table-wrap">

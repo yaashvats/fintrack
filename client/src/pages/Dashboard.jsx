@@ -21,21 +21,21 @@ export default function Dashboard() {
   return (
     <>
       <div className="row between">
-        <h2>Dashboard</h2>
+        <h2>📊 Dashboard</h2>
         <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
       </div>
       {error && <div className="error">{error}</div>}
       {!data ? <p className="muted">Loading...</p> : (
         <>
           <div className="grid3">
-            <div className="card stat"><span>Income</span><b className="green">{money(data.income)}</b></div>
-            <div className="card stat"><span>Expenses</span><b className="red">{money(data.expense)}</b></div>
-            <div className="card stat"><span>Balance</span><b className={data.balance < 0 ? 'red' : ''}>{money(data.balance)}</b></div>
+            <div className="card stat s-in"><i>💵</i><span>Income</span><b className="green">{money(data.income)}</b></div>
+            <div className="card stat s-out"><i>💸</i><span>Expenses</span><b className="red">{money(data.expense)}</b></div>
+            <div className="card stat s-bal"><i>🏦</i><span>Balance</span><b className={data.balance < 0 ? 'red' : ''}>{money(data.balance)}</b></div>
           </div>
 
           {alerts.length > 0 && (
             <div className="card warn">
-              <b>Budget alerts</b>
+              <b>🚨 Budget alerts</b>
               {alerts.map((a) => (
                 <div key={a._id}>
                   {a.category}: {money(a.spent)} of {money(a.limit)} ({Math.round((a.spent / a.limit) * 100)}%)
@@ -47,7 +47,7 @@ export default function Dashboard() {
 
           <div className="grid2">
             <div className="card">
-              <h3>Spending by category</h3>
+              <h3>🍕 Spending by category</h3>
               {data.byCategory.length === 0 ? <p className="muted">No expenses this month.</p> : (
                 <ResponsiveContainer width="100%" height={260}>
                   <PieChart>
@@ -61,7 +61,7 @@ export default function Dashboard() {
               )}
             </div>
             <div className="card">
-              <h3>Last 6 months</h3>
+              <h3>📈 Last 6 months</h3>
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={data.trend}>
                   <CartesianGrid strokeDasharray="3 3" opacity={0.3} />

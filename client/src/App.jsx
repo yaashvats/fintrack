@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import Navbar from './components/Navbar';
+import MoneyRain from './components/MoneyRain';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
@@ -17,6 +18,8 @@ function Protected({ children }) {
 export default function App() {
   const { user } = useAuth();
   return (
+    <>
+    <MoneyRain />
     <Routes>
       <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
       <Route path="/" element={<Protected><Dashboard /></Protected>} />
@@ -25,5 +28,6 @@ export default function App() {
       <Route path="/goals" element={<Protected><Goals /></Protected>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   );
 }
