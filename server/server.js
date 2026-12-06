@@ -4,7 +4,10 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 
 const app = express();
-app.use(cors({ origin: (process.env.CLIENT_URL || 'http://localhost:5173').split(',') }));
+const allowed = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((s) => s.trim().replace(/\/$/, ''));
+app.use(cors({
+  origin: (origin, cb) => cb(null, !origin || allowed.includes(origin) || /\.vercel\.app$/.test(origin)),
+}));
 app.use(express.json());
 
 app.get('/', (_, res) => res.json({ status: 'ok', service: 'finance-api' }));
